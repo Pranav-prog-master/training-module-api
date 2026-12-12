@@ -1,3 +1,6 @@
+from app.core.config import Settings
+
+
 def test_root_endpoint_points_to_api_docs(client):
     response = client.get("/")
 
@@ -19,3 +22,9 @@ def test_health_endpoint(client):
         "message": "Service is healthy",
         "data": {"status": "ok"},
     }
+
+
+def test_settings_uses_tmp_sqlite_on_vercel(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    settings = Settings(_env_file=None)
+    assert settings.database_url == "sqlite:////tmp/training_module.db"
