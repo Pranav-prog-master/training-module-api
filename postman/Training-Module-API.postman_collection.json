@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Training Module API",
+    "description": "Full CRUD examples for the Training Module API v1.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000"},
+    {"key": "userId", "value": "1"},
+    {"key": "lessonId", "value": "1"},
+    {"key": "completionId", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/health"}
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List users",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/users"}
+        },
+        {
+          "name": "Get user by ID",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/users/{{userId}}"}
+        },
+        {
+          "name": "Add user",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"priya\",\n  \"email\": \"priya@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/users"
+          }
+        },
+        {
+          "name": "Update user (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"priya.updated@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/users/4"
+          }
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/users/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lessons",
+      "item": [
+        {
+          "name": "List lessons",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/lessons"}
+        },
+        {
+          "name": "Get lesson by ID",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/lessons/{{lessonId}}"}
+        },
+        {
+          "name": "Add lesson",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"API Fundamentals\",\n  \"description\": \"Learn REST methods, JSON payloads, and HTTP status codes.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/lessons"
+          }
+        },
+        {
+          "name": "Update lesson (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"REST API Fundamentals\",\n  \"description\": \"Updated description covering GET, POST, PATCH, and DELETE.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/lessons/4"
+          }
+        },
+        {
+          "name": "Delete lesson",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/lessons/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Completions",
+      "item": [
+        {
+          "name": "Complete lesson",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"lesson_id\": {{lessonId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/completions"
+          }
+        },
+        {
+          "name": "List user completions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/users/{{userId}}/completions"
+          }
+        },
+        {
+          "name": "Get lesson completion status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/users/{{userId}}/lessons/{{lessonId}}"
+          }
+        },
+        {
+          "name": "Delete completion by ID",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/completions/{{completionId}}"
+          }
+        },
+        {
+          "name": "Delete user lesson completion",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/users/{{userId}}/lessons/{{lessonId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
